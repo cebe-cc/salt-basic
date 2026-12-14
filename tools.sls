@@ -72,7 +72,7 @@ gpgv:
 
 perl:
   pkg.installed
-{% if grains['oscodename'] == 'bullseye' or grains['oscodename'] == 'bookworm' %}
+{% if grains['osmajorrelease'] >= 11 %}
 python3:
   pkg.installed
 {% else %}
@@ -123,7 +123,13 @@ traceroute:
 iproute2:
   pkg.installed
 dnsutils:
-  pkg.installed
+  pkg.installed:
+{% if grains['osmajorrelease'] >= 11 %}
+    # the dnsutils transitional package is gone in Debian 13
+    - name: bind9-dnsutils
+{% else %}
+    - name: dnsutils
+{% endif %}
 
 #
 # versioning
